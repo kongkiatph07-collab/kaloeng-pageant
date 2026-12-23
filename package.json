@@ -1,0 +1,41 @@
+{
+  "name": "kaloeng-pageant",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "dev:live": "next dev --hostname 0.0.0.0",
+    "dev:admin": "node scripts/dev.mjs --admin-demo"
+  },
+  "dependencies": {
+    "next": "15.5.31",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "lucide-react": "0.468.0",
+    "zod": "4.6.7",
+    "@fontsource/noto-sans-thai": "^5.2.0",
+    "@fontsource/noto-serif-thai": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "5.9.3",
+    "eslint": "9.39.1",
+    "eslint-config-next": "15.5.31",
+    "tailwindcss": "4.1.17",
+    "@tailwindcss/postcss": "4.1.17"
+  },
+  "overrides": {
+    "@typescript-eslint/eslint-plugin": "8.48.0",
+    "@typescript-eslint/parser": "8.48.0",
+    "postcss": "8.5.35",
+    "sharp": "0.35.6"
+  },
+  "type": "module"
+}

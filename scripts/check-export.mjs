@@ -1,0 +1,4 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const base=path.resolve('out'),routes=['','about','culture','contestants','hall-of-fame','news','schedule','results','gallery','videos','sponsors','contact','privacy','news/example-contestants','news/example-selection','news/example-final','gallery/example-culture',...['B01','B02','B03','S01','S02','S03'].map(x=>'contestants/'+x)];
+let errors=0;for(const route of routes){const html=path.join(base,route,'index.html');if(!fs.existsSync(html)){console.error('Missing',route);errors++;continue}const content=fs.readFileSync(html,'utf8');for(const match of content.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)){const url=decodeURIComponent(match[1]);const file=path.join(base,url);if(!fs.existsSync(file)&&!fs.existsSync(path.join(file,'index.html'))){console.error('Missing link',route,url);errors++}}}if(errors)process.exitCode=1;else console.log('PASS: '+routes.length+' exported pages and local href/src targets');

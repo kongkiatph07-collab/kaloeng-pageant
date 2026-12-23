@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {safeURL,approved,dateAllowed,eventStatus,youtubeID,emptyData,newsSort,responseSchema} from '../src/lib/model.ts';
+test('20 content tables and explicit empty data',()=>assert.equal(Object.keys(emptyData()).length,20));
+test('only safe links',()=>{assert.equal(safeURL('javascript:alert(1)'),'');assert.equal(safeURL('//unsafe.example'),'');assert.equal(safeURL('/news'),'/news');assert.equal(safeURL('https://example.com/'),'https://example.com/')});
+test('publication filtering',()=>{assert.equal(approved({IsPublished:false}),false);assert.equal(approved({IsActive:'TRUE'}),true);assert.equal(dateAllowed('2099-01-01'),false);assert.equal(dateAllowed('bad'),false)});
+test('event status',()=>assert.equal(eventStatus({StartAt:'2099-01-01',EndAt:'2099-01-02'}),'กำลังจะมาถึง'));
+test('YouTube allowlist',()=>{assert.equal(youtubeID('https://youtu.be/dQw4w9WgXcQ'),'dQw4w9WgXcQ');assert.equal(youtubeID('https://evil.example/watch?v=dQw4w9WgXcQ'),'')});
+test('API validates response structure',()=>{assert.equal(responseSchema.safeParse({success:true,data:{News:[]}}).success,true);assert.equal(responseSchema.safeParse({success:true,data:{News:'invalid'}}).success,false)});
+test('pinned news sorts first',()=>assert.ok(newsSort({IsPinned:true,PublishedAt:'2020-01-01'},{IsPinned:false,PublishedAt:'2025-01-01'})<0));
+test('frontend excludes rows without publication flag and strips unapproved fields',async()=>{const {publicRows}=await import('../src/lib/model.ts');assert.deepEqual(publicRows('News',[{ID:'n',Title:'draft'},{ID:'p',IsPublished:true,Title:'public',PrivatePhone:'hidden'}]),[{ID:'p',Title:'public',IsPublished:true}]);assert.deepEqual(publicRows('Settings',[{Key:'secret',Value:'secret-value'}]),[])});
