@@ -14,3 +14,10 @@
 /* Final comparison adjustments: keep the approved compact two-column composition. */
 @media(min-width:1024px){.hero{height:clamp(250px,29.2vw,595px);}.hero picture img{object-position:center 17%}.panel{display:flex;flex-direction:column}.panel-body{flex:1}.schedule-panel .panel-body{display:flex;align-items:stretch}.schedule-compact{width:100%;align-content:space-evenly;padding:4px 0}.video-panel .video-thumb .photo{aspect-ratio:2.55}.person-card.compact .photo{aspect-ratio:.66}.news-card.compact{display:flex}.news-card.compact>a{display:flex;flex-direction:column;width:100%}.news-card.compact .card-pad{display:flex;flex-direction:column;flex:1}.news-card.compact .news-meta{margin-top:auto;padding-top:6px}.sponsors-panel{margin-top:23px}}
 @media(max-width:600px){.schedule-row{font-size:11px}.schedule-row time{font-size:10px}.video-panel p{font-size:12px}.news-meta{font-size:11px}.news-meta small{font-size:10px}.sponsor-card strong{font-size:9px}.quick-nav a{font-size:12px}}
+
+/* Banner carousel v2.0.3: transition without changing the hero dimensions. */
+.hero-slide{animation:hero-slide-in .45s ease-out both}
+@keyframes hero-slide-in{from{opacity:.35;transform:translateX(1%)}to{opacity:1;transform:translateX(0)}}
+.hero-dots{z-index:3}
+.hero .pause:disabled{opacity:.65;cursor:default}
+@media(prefers-reduced-motion:reduce){.hero-slide{animation:none}}
